@@ -6,6 +6,9 @@ RUN apt-get update && apt-get install -y \
     curl \
     unzip \
     git \
+    build-essential \
+    pkg-config \
+    libvips-dev \
     libpng-dev \
     libzip-dev \
     libonig-dev \
