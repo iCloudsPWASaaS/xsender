@@ -229,21 +229,25 @@ class WhatsappDeviceController extends Controller {
 
             $path = app()->environmentFilePath();
     
-            foreach ($updated_env as $key => $value) {
-    
-                $escaped = preg_quote('='.env($key), '/');
-                
-                file_put_contents($path, preg_replace(
-                    "/^{$key}{$escaped}/m",
-                    "{$key}={$value}",
-                    file_get_contents($path)
-                ));
-    
+            if (is_file($path) && is_writable($path)) {
+                $content = file_get_contents($path);
+                foreach ($updated_env as $key => $value) {
+                    $old = env($key);
+                    if ($old === null || !preg_match("/^{$key}=/m", $content)) {
+                        $content .= PHP_EOL."{$key}={$value}";
+                    } else {
+                        $escaped = preg_quote('='.$old, '/');
+                        $content = preg_replace("/^{$key}{$escaped}/m", "{$key}={$value}", $content);
+                    }
+                }
+                file_put_contents($path, $content);
+            } else {
+                $message = translate("Server is running. In Docker/Coolify, manage WP_SERVER_URL/NODE_SERVER_* from environment variables.");
             }
         } catch(\Exception $e) {
 
             $status  = 'error';
-            $message = translate("Server Error");
+            $message = translate("Server Error: ").$e->getMessage();
         }
 
         $notify[] = [$status, $message];
