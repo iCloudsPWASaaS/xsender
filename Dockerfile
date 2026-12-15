@@ -22,6 +22,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 COPY . .
+RUN rm -f src/.env
 
 RUN cd src \
     && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
@@ -36,5 +37,6 @@ RUN rm -f /etc/nginx/sites-enabled/default || true
 COPY docker/supervisord.conf /etc/supervisord.conf
 
 EXPOSE 80
+VOLUME ["/app/src/storage"]
 
 CMD ["sh", "-c", "cd /app/src && mkdir -p storage/sessions storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache && chown -R www-data:www-data storage bootstrap/cache || true && php artisan config:clear || true && php artisan route:clear || true && exec supervisord -n -c /etc/supervisord.conf"]
