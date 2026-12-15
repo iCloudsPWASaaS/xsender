@@ -23,7 +23,7 @@ COPY . .
 RUN cd src \
     && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
     && npm ci --omit=dev \
-    && mkdir -p storage bootstrap/cache \
+    && mkdir -p storage/sessions storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
@@ -32,4 +32,4 @@ COPY docker/supervisord.conf /etc/supervisord.conf
 
 EXPOSE 80
 
-CMD ["sh", "-c", "cd /app/src && php artisan config:clear || true && php artisan route:clear || true && exec supervisord -n -c /etc/supervisord.conf"]
+CMD ["sh", "-c", "cd /app/src && mkdir -p storage/sessions storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache && chown -R www-data:www-data storage bootstrap/cache || true && php artisan config:clear || true && php artisan route:clear || true && exec supervisord -n -c /etc/supervisord.conf"]
