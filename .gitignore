@@ -1,0 +1,14 @@
+﻿/public/hot
+/public/storage
+/src/node_modules
+/src/resources/lang/
+/src/storage
+/src/vendor
+/lang
+/aseets/file
+.env
+src/.env
+**/.env
+/.idea
+/.vscode
+docker/*.log
