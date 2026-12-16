@@ -24,7 +24,7 @@
             <div class="profile-dropdown">
             <div class="topbar-profile dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="profile-avatar">
-                    <img src="{{showImage(filePath()['profile']['user']['path'].'/'.auth()->user()->image, filePath()['profile']['user']['size'])}}" alt="{{ auth()->user()->username }}">
+                    <img src="{{showImage(filePath()['profile']['user']['path'].'/'.auth()->user()->image, filePath()['profile']['user']['size'], 'assets/file/images/backend/admin_profile/6689413ff2e4c1720271167.webp')}}" alt="{{ auth()->user()->username }}">
                 </span>
                 <div class="topbar-profile-info d-sm-block d-none">
                 <p>{{ translate("Member") }}</p>

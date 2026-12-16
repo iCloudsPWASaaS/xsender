@@ -247,11 +247,14 @@ use Illuminate\Support\Facades\Cache;
 	    return $filename;
 	}
 
-	function showImage($image, $size=null): string
+	function showImage($image, $size=null, $default = null): string
     {
 	    if(file_exists($image) && is_file($image)) {
 			
 	        return asset($image);
+	    }
+	    if($default) {
+	        return asset($default);
 	    }
 	    if($size) {
 	        return route('default.image',$size);

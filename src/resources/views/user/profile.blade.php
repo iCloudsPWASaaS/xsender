@@ -33,7 +33,7 @@
 				<div class="profile-content">
 				  <div class="d-flex align-items-center gap-3">
 					<span class="customer-img">
-						<img src="{{showImage(filePath()['profile']['user']['path'].'/'.auth()->user()->image, filePath()['profile']['user']['size'])}}" alt="{{ auth()->user()->username }}">
+						<img src="{{showImage(filePath()['profile']['user']['path'].'/'.auth()->user()->image, filePath()['profile']['user']['size'], 'assets/file/images/backend/admin_profile/6689413ff2e4c1720271167.webp')}}" alt="{{ auth()->user()->username }}">
 					</span>
 					<div>
 					  <h5 class="fs-16 mb-1">{{ auth()->user()->name }}</h5>

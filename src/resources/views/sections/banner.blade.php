@@ -27,7 +27,7 @@
                             <div class="avatar-group">
                                 @foreach($users->take(2) as $user)
                                     <div class="avatar-group-item">
-                                        <img src="{{showImage('assets/file/images/user/profile/'.$user->image)}}" alt="{{$user->name}}" class="w-100 h-100"/>
+                                        <img src="{{showImage('assets/file/images/user/profile/'.$user->image, null, 'assets/file/images/backend/admin_profile/6689413ff2e4c1720271167.webp')}}" alt="{{$user->name}}" class="w-100 h-100"/>
                                     </div>
                                 @endforeach
 
