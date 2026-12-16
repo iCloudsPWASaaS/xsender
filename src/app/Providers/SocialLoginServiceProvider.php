@@ -30,7 +30,7 @@ class SocialLoginServiceProvider extends ServiceProvider
             $google = [
                 'client_id' => $google_creds["client_id"],
                 'client_secret' => $google_creds["client_secret"],
-                'redirect' => url('auth/google/callback'),
+                'redirect' => rtrim(config('app.url'), '/') . '/auth/google/callback',
             ];
             Config::set('services.google', $google);
 
