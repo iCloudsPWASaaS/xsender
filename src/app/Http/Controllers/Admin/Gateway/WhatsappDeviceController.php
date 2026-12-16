@@ -136,12 +136,16 @@ class WhatsappDeviceController extends Controller {
             if ($response->status() === 200) {
 
                 $data['status']  = $response->status();
-                $data['qr']      = $responseBody->data->qr;
-                $data['message'] = $responseBody->message;
+                $data['qr']      = data_get($responseBody, 'data.qr', '');
+                $data['message'] = data_get($responseBody, 'message', '');
+                if (!$data['qr']) {
+                    $data['status'] = 400;
+                    $data['message'] = $data['message'] ?: 'Unable to create QR code.';
+                }
     
             } else {
                 
-                $msg = $response->status() === 500 ? "Invalid Software License" : $responseBody->message;
+                $msg = data_get($responseBody, 'message', 'Unable to create QR code.');
                 $data['status']  = $response->status();
                 $data['qr']      = '';
                 $data['message'] = $msg;
