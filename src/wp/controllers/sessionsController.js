@@ -106,56 +106,6 @@ const create = async (req, res) => {
             }
         })(_0x5b4b, 0xce3ad);
 
-        const checkLicense = await axios["post"](
-                _0x1f7d23(0xf5),
-                queryString["stringify"]({
-                    domain_check: domain,
-                    env_purchase_key: process[_0x1f7d23(0xf6)][_0x1f7d23(0xec)],
-                }),
-                {
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded",
-                    },
-                }
-            ),
-            lic_status = checkLicense[_0x1f7d23(0xf1)][_0x1f7d23(0xf0)],
-            lic_message = checkLicense[_0x1f7d23(0xf1)][_0x1f7d23(0xed)];
-
-        function _0x5b4b() {
-            const _0x3e8ecc = [
-                "809516gVbbau",
-                "3622368RLdBFj",
-                "818063QuvfgG",
-                "7TFwsPm",
-                "ENVATO_PURCHASE_KEY",
-                "message",
-                "25912YKCHEx",
-                "8672598ZiAgMg",
-                "status",
-                "data",
-                "10HGtaIo",
-                "14535468QRYJUq",
-                "2962689koyRyi",
-                "https://license.igensolutionsltd.com/app",
-                "env",
-            ];
-            _0x5b4b = function () {
-                return _0x3e8ecc;
-            };
-            return _0x5b4b();
-        }
-        function _0x1f02(_0x1787f6, _0x1d8ab8) {
-            const _0x5b4be1 = _0x5b4b();
-            return (
-                (_0x1f02 = function (_0x1f02a5, _0x410b9e) {
-                    _0x1f02a5 = _0x1f02a5 - 0xea;
-                    let _0x45f623 = _0x5b4be1[_0x1f02a5];
-                    return _0x45f623;
-                }),
-                _0x1f02(_0x1787f6, _0x1d8ab8)
-            );
-        }
-
         xswpNodeSocketSet(id, isLegacy, domain, res);
     } catch (error) {
         response(
