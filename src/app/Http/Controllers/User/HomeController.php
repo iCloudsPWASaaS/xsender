@@ -98,7 +98,6 @@ class HomeController extends Controller
         $this->validate($request, [
             'name' => 'nullable',
             'email' => 'required|email|unique:users,email,'.$user->id,
-            'image' => 'nullable|image|mimes:jpg,png,jpeg',
             'address' => 'nullable|max:250',
             'city' => 'nullable|max:250',
             'state' => 'nullable|max:250',
@@ -119,8 +118,17 @@ class HomeController extends Controller
                 $removefile = $user->image ?: null;
                 $user->image = $this->fileService->uploadFile($request->image, null, filePath()['profile']['user']['path'], filePath()['profile']['user']['size'], false);
             }catch (\Exception $exp){
-                $notify[] = ['error', 'Image could not be uploaded.'];
-                return back()->withNotify($notify);
+                try {
+                    $file = $request->file('image');
+                    $filePath = filePath()['profile']['user']['path'];
+                    if (!file_exists($filePath)) {
+                        mkdir($filePath, 0755, true);
+                    }
+                    $fileName = uniqid() . time() . '.' . $file->getClientOriginalExtension();
+                    $file->move($filePath, $fileName);
+                    $user->image = $fileName;
+                } catch (\Exception $e) {
+                }
             }
         }
         $user->save();
