@@ -343,7 +343,7 @@
     </div>
 </div>
 
-<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasQrCode" aria-labelledby="offcanvasQrCode" data-bs-backdrop="static">
+<div class="offcanvas offcanvas-end w-100" tabindex="-1" id="offcanvasQrCode" aria-labelledby="offcanvasQrCode" data-bs-backdrop="static" style="--bs-offcanvas-width: 100vw;">
     <div class="offcanvas-header justify-content-between bg-light">
         <h5 class="offcanvas-title" id="offcanvasExampleLabel">{{ translate("Connect Whatsapp") }}</h5>
         <button
@@ -373,7 +373,7 @@
             </li>
             </ul>
             <div class="qr-code mt-5">
-                <img id="qrcode" src="" alt="">
+                <img id="qrcode" src="" alt="" style="width:100%;max-width:100%;height:auto;display:block;object-fit:contain;object-position:top center;">
             </div>
         </div>
 
